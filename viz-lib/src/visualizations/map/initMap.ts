@@ -143,12 +143,14 @@ function createMarkersLayer(options: any, { color, points }: any) {
       if (options.popup.template !== "") {
         marker.bindPopup(sanitize(formatSimpleTemplate(options.popup.template, rowCopy)));
       } else {
-        marker.bindPopup(`
+        marker.bindPopup(
+          sanitize(`
           <ul style="list-style-type: none; padding-left: 0">
             <li><strong>${lat}, ${lon}</strong>
             ${map(row, (v, k) => `<li>${k}: ${v}</li>`).join("")}
           </ul>
-        `);
+        `)
+        );
       }
     }
     result.addLayer(marker);
